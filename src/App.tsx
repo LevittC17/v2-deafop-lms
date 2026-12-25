@@ -4,14 +4,23 @@ import type { AuthView } from './components/SiteHeader'
 import { HeroSection } from './components/HeroSection'
 import { CatalogueSection } from './components/CatalogueSection'
 import { InsideShulePreview } from './components/InsideShulePreview'
+import { PartnerRecognition } from './components/PartnerRecognition'
+import { SiteFooter } from './components/SiteFooter'
+import { CourseDetailDialog } from './components/CourseDetailDialog'
+import { AuthDialog } from './components/AuthDialog'
 import type { Course, Pathway } from './data/catalog'
 import './App.css'
+
+type SelectedItem = {
+  course: Course
+  pathway: Pathway
+}
 
 function App() {
   const [activePathwayId, setActivePathwayId] = useState<string>('all')
   const [searchQuery, setSearchQuery] = useState<string>('')
-  const [, setSelectedItem] = useState<{ course: Course; pathway: Pathway } | null>(null)
-  const [, setAuthView] = useState<AuthView | null>(null)
+  const [selectedItem, setSelectedItem] = useState<SelectedItem | null>(null)
+  const [authView, setAuthView] = useState<AuthView | null>(null)
 
   const handleSelectPathway = (pathwayId: string) => {
     setActivePathwayId(pathwayId)
@@ -44,7 +53,27 @@ function App() {
           onSelectCourse={(course, pathway) => setSelectedItem({ course, pathway })}
         />
         <InsideShulePreview onAuth={setAuthView} />
+        <PartnerRecognition />
       </main>
+      <SiteFooter />
+
+      {selectedItem && (
+        <CourseDetailDialog
+          course={selectedItem.course}
+          pathway={selectedItem.pathway}
+          onClose={() => setSelectedItem(null)}
+          onStartSignup={() => setAuthView('signup')}
+        />
+      )}
+
+      {authView && (
+        <AuthDialog
+          key={authView}
+          view={authView}
+          onClose={() => setAuthView(null)}
+          onViewChange={setAuthView}
+        />
+      )}
     </div>
   )
 }

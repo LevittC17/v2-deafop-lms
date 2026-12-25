@@ -23,9 +23,9 @@ Last updated: 2026-12-25
 - [x] **Phase 3 — "How Learning Works Inside Shule" Interactive Preview**
   - Implemented `src/data/shulePreview.ts` and `InsideShulePreview.tsx` (toggleable KSL PiP, captions, clickable transcript, 4-step journey).
   - Verified build + lint and committed on `main`.
-- [ ] **Phase 4 — Course Detail, Auth Preview, Partners & Footer**
-  - Implement `Dialog.tsx`, `CourseDetailDialog.tsx`, `AuthDialog.tsx`, `PartnerRecognition.tsx`, `SiteFooter.tsx`, and full `App.tsx` wiring.
-  - Verify build + lint and commit on `main`.
+- [x] **Phase 4 — Course Detail, Auth Preview, Partners & Footer**
+  - Implemented `Dialog.tsx`, `CourseDetailDialog.tsx`, `AuthDialog.tsx`, `PartnerRecognition.tsx`, `SiteFooter.tsx`, and full `App.tsx` wiring.
+  - Verified build + lint and committed on `main`.
 - [ ] **Phase 5 — Playwright Visual QA, Polish, Push & Render Deploy**
   - Inspect desktop (`1440×900`) and mobile (`390×844`) via Playwright CLI and fix any visual issues.
   - Run final review, update `ui-registry.md` and `progress-tracker.md`.
