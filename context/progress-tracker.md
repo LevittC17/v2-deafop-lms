@@ -14,9 +14,9 @@ Last updated: 2026-12-25
   - Copied DEAFOP logo, 11 partner marks, and 5 WebP scenes from `../deafop-immersive/public/assets/`.
   - Configured `index.html`, `src/styles/tokens.css`, `src/styles/global.css`, `src/data/catalog.ts`, and cleaned Vite starter files.
   - Verified build + lint and committed on `main`.
-- [ ] **Phase 1 — App Shell, Navigation & Split Hero**
-  - Implement `SiteHeader.tsx` and `HeroSection.tsx` (with click-to-play Orientation Video card).
-  - Verify build + lint and commit on `main`.
+- [x] **Phase 1 — App Shell, Navigation & Split Hero**
+  - Implemented `SiteHeader.tsx` and `HeroSection.tsx` (with click-to-play Orientation Video card and instant pathway quick-picks).
+  - Verified build + lint and committed on `main`.
 - [ ] **Phase 2 — Visual-First Bento Catalogue & Additional Library**
   - Implement `CatalogueSection.tsx` and `CourseCard.tsx` with inline search, pathway filter tabs, and Shule library strip.
   - Verify build + lint and commit on `main`.

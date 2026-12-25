@@ -1,0 +1,195 @@
+import { useEffect, useRef, useState } from 'react'
+import './SiteHeader.css'
+
+export type AuthView = 'signin' | 'signup'
+
+type SiteHeaderProps = {
+  onAuth: (view: AuthView) => void
+  onQuickSearch: () => void
+}
+
+export function SiteHeader({ onAuth, onQuickSearch }: SiteHeaderProps) {
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [isMoreOpen, setIsMoreOpen] = useState(false)
+  const dropdownRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const handleOutsideClick = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setIsMoreOpen(false)
+      }
+    }
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsMoreOpen(false)
+        setIsMenuOpen(false)
+      }
+    }
+    document.addEventListener('mousedown', handleOutsideClick)
+    document.addEventListener('keydown', handleEscape)
+    return () => {
+      document.removeEventListener('mousedown', handleOutsideClick)
+      document.removeEventListener('keydown', handleEscape)
+    }
+  }, [])
+
+  const closeAllMenus = () => {
+    setIsMenuOpen(false)
+    setIsMoreOpen(false)
+  }
+
+  return (
+    <header className="site-header">
+      <div className="container site-header__inner">
+        <a className="brand-link" href="#top" aria-label="DEAFOP Shule home" onClick={closeAllMenus}>
+          <img
+            src="/assets/deafop-logo-transparent.png"
+            alt="DEAFOP, Deaf Outreach Program"
+            width={156}
+            height={38}
+          />
+          <span className="brand-tag">Shule</span>
+        </a>
+
+        <nav className={`site-nav${isMenuOpen ? ' is-open' : ''}`} aria-label="Main navigation">
+          <a className="site-nav__link" href="#catalogue" onClick={closeAllMenus}>
+            Catalogue
+          </a>
+          <a className="site-nav__link" href="#inside-shule" onClick={closeAllMenus}>
+            Inside Shule
+          </a>
+          <a
+            className="site-nav__link"
+            href="https://shule.deafopkenya.org/life-employability-skills/"
+            target="_blank"
+            rel="noreferrer"
+            onClick={closeAllMenus}
+          >
+            Life &amp; Employability
+          </a>
+
+          <div className="nav-dropdown" ref={dropdownRef}>
+            <button
+              className="site-nav__link nav-dropdown__trigger"
+              type="button"
+              aria-expanded={isMoreOpen}
+              aria-controls="more-learning-dropdown"
+              onClick={() => setIsMoreOpen((open) => !open)}
+            >
+              More learning
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+                className={isMoreOpen ? 'is-rotated' : undefined}
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+
+            <div className="nav-dropdown__menu" id="more-learning-dropdown" hidden={!isMoreOpen}>
+              <a
+                href="https://shule.deafopkenya.org/academic-learning/"
+                target="_blank"
+                rel="noreferrer"
+                onClick={closeAllMenus}
+              >
+                Academic Learning
+              </a>
+              <a
+                href="https://shule.deafopkenya.org/language-communication/"
+                target="_blank"
+                rel="noreferrer"
+                onClick={closeAllMenus}
+              >
+                Language &amp; Communication
+              </a>
+              <a
+                href="https://shule.deafopkenya.org/cse-learning-media/"
+                target="_blank"
+                rel="noreferrer"
+                onClick={closeAllMenus}
+              >
+                CSE Learning Media
+              </a>
+            </div>
+          </div>
+
+          <div className="site-nav__mobile-actions">
+            <button
+              className="btn btn-secondary"
+              type="button"
+              onClick={() => {
+                closeAllMenus()
+                onAuth('signin')
+              }}
+            >
+              Sign in
+            </button>
+            <button
+              className="btn btn-primary"
+              type="button"
+              onClick={() => {
+                closeAllMenus()
+                onAuth('signup')
+              }}
+            >
+              Start learning
+            </button>
+          </div>
+        </nav>
+
+        <div className="site-header__actions">
+          <button
+            className="header-search-btn"
+            type="button"
+            onClick={() => {
+              closeAllMenus()
+              onQuickSearch()
+            }}
+            aria-label="Jump to course search"
+          >
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+            <span>Search</span>
+          </button>
+
+          <button className="btn btn-ghost btn-sm header-signin" type="button" onClick={() => onAuth('signin')}>
+            Sign in
+          </button>
+          <button className="btn btn-primary btn-sm header-signup" type="button" onClick={() => onAuth('signup')}>
+            Start learning
+          </button>
+
+          <button
+            className="menu-toggle"
+            type="button"
+            aria-expanded={isMenuOpen}
+            aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            onClick={() => setIsMenuOpen((open) => !open)}
+          >
+            <span className={`menu-toggle__bars${isMenuOpen ? ' is-open' : ''}`} aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+    </header>
+  )
+}
