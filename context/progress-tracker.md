@@ -17,9 +17,9 @@ Last updated: 2026-12-25
 - [x] **Phase 1 — App Shell, Navigation & Split Hero**
   - Implemented `SiteHeader.tsx` and `HeroSection.tsx` (with click-to-play Orientation Video card and instant pathway quick-picks).
   - Verified build + lint and committed on `main`.
-- [ ] **Phase 2 — Visual-First Bento Catalogue & Additional Library**
-  - Implement `CatalogueSection.tsx` and `CourseCard.tsx` with inline search, pathway filter tabs, and Shule library strip.
-  - Verify build + lint and commit on `main`.
+- [x] **Phase 2 — Visual-First Bento Catalogue & Additional Library**
+  - Implemented `CatalogueSection.tsx` and `CourseCard.tsx` with inline search, pathway filter tabs, and Shule library strip.
+  - Verified build + lint and committed on `main`.
 - [ ] **Phase 3 — "How Learning Works Inside Shule" Interactive Preview**
   - Implement `src/data/shulePreview.ts` and `InsideShulePreview.tsx` (toggleable KSL PiP, captions, clickable transcript, 4-step journey).
   - Verify build + lint and commit on `main`.

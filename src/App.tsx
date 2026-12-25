@@ -2,14 +2,18 @@ import { useState } from 'react'
 import { SiteHeader } from './components/SiteHeader'
 import type { AuthView } from './components/SiteHeader'
 import { HeroSection } from './components/HeroSection'
+import { CatalogueSection } from './components/CatalogueSection'
+import type { Course, Pathway } from './data/catalog'
 import './App.css'
 
 function App() {
-  const [, setActivePathway] = useState<string>('all')
+  const [activePathwayId, setActivePathwayId] = useState<string>('all')
+  const [searchQuery, setSearchQuery] = useState<string>('')
+  const [, setSelectedItem] = useState<{ course: Course; pathway: Pathway } | null>(null)
   const [, setAuthView] = useState<AuthView | null>(null)
 
   const handleSelectPathway = (pathwayId: string) => {
-    setActivePathway(pathwayId)
+    setActivePathwayId(pathwayId)
     document.getElementById('catalogue')?.scrollIntoView({ behavior: 'smooth' })
   }
 
@@ -31,6 +35,13 @@ function App() {
       <SiteHeader onAuth={setAuthView} onQuickSearch={handleQuickSearch} />
       <main id="main-content">
         <HeroSection onSelectPathway={handleSelectPathway} onAuth={setAuthView} />
+        <CatalogueSection
+          activePathwayId={activePathwayId}
+          searchQuery={searchQuery}
+          onPathwayChange={setActivePathwayId}
+          onSearchChange={setSearchQuery}
+          onSelectCourse={(course, pathway) => setSelectedItem({ course, pathway })}
+        />
       </main>
     </div>
   )
