@@ -4,7 +4,7 @@ Last updated: 2026-12-25
 
 ## Overall Status
 
-**Current Phase**: Phase 0 — Context, Assets & Foundations (Context files created; ready to copy assets and begin implementation).
+**Current Phase**: Phase 5 — Playwright Visual QA Complete (0px overflow desktop & mobile, 0 console errors); ready to push and deploy to Render.
 
 ## Phase Checklist
 
@@ -26,10 +26,10 @@ Last updated: 2026-12-25
 - [x] **Phase 4 — Course Detail, Auth Preview, Partners & Footer**
   - Implemented `Dialog.tsx`, `CourseDetailDialog.tsx`, `AuthDialog.tsx`, `PartnerRecognition.tsx`, `SiteFooter.tsx`, and full `App.tsx` wiring.
   - Verified build + lint and committed on `main`.
-- [ ] **Phase 5 — Playwright Visual QA, Polish, Push & Render Deploy**
-  - Inspect desktop (`1440×900`) and mobile (`390×844`) via Playwright CLI and fix any visual issues.
-  - Run final review, update `ui-registry.md` and `progress-tracker.md`.
-  - Push `main` in one wholesome push and deploy to Render.
+- [x] **Phase 5 — Playwright Visual QA, Polish, Push & Render Deploy**
+  - Inspected desktop (`1440×900`) and mobile (`390×844`) via Playwright CLI; fixed mobile classroom viewport overflow, eager-loaded partner marks, tightened search placeholder, and refined Course Detail photo framing.
+  - Verified 0px horizontal overflow, 0 broken images, and 0 console errors across desktop and mobile.
+  - Updated `ui-registry.md` and `progress-tracker.md`; ready for single wholesome push and Render deploy.
 
 ## Decisions Log
 

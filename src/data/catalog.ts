@@ -80,7 +80,7 @@ export const pathways: Pathway[] = [
         type: 'course',
         thumbnail: '/assets/world/sports-practice.webp',
         thumbnailAlt: 'Learners practising teamwork and leadership together on a sunlit sports field',
-        objectPosition: '50% 30%',
+        objectPosition: '50% 16%',
         accessibilityFormats: ['KSL video', 'Captions', 'Transcript'],
       },
       {

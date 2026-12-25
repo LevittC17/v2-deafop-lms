@@ -70,7 +70,8 @@
 .detail-hero {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 8;
+  aspect-ratio: 16 / 9;
+  margin-top: 1.75rem;
   border-radius: var(--radius-card);
   overflow: hidden;
   background: var(--color-surface-subtle);

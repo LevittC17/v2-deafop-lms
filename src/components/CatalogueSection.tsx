@@ -80,7 +80,7 @@ export function CatalogueSection({
               type="search"
               value={searchQuery}
               onChange={(event) => onSearchChange(event.target.value)}
-              placeholder="Search baking, digital skills, sports, detergent..."
+              placeholder="Search pastry, digital skills, sports..."
             />
             {searchQuery && (
               <button

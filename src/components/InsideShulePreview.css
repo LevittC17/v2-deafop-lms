@@ -37,6 +37,8 @@
 .classroom-stage {
   display: flex;
   flex-direction: column;
+  min-width: 0;
+  max-width: 100%;
   background: var(--color-stage-bg);
   color: var(--color-stage-ink);
   border-radius: var(--radius-feature);
@@ -116,8 +118,7 @@
 
 .classroom-viewport {
   position: relative;
-  flex: 1;
-  min-height: 320px;
+  width: 100%;
   aspect-ratio: 16 / 10;
   border-radius: var(--radius-card);
   overflow: hidden;
@@ -399,7 +400,7 @@
   }
 
   .classroom-viewport {
-    min-height: 260px;
+    aspect-ratio: 4 / 3;
   }
 
   .ksl-pip {

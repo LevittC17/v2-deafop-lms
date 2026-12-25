@@ -20,7 +20,7 @@ export function PartnerRecognition() {
             <li key={partner.name}>
               <a className="partner-card" href={partner.href} target="_blank" rel="noreferrer">
                 <span className="partner-card__logo">
-                  <img src={partner.logo} alt="" loading="lazy" />
+                  <img src={partner.logo} alt="" />
                 </span>
                 <span className="partner-card__name">{partner.name}</span>
                 <span className="partner-card__ext" aria-hidden="true">

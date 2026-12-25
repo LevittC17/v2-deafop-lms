@@ -17,4 +17,7 @@ This registry tracks every UI component in Version 2, its visual/functional patt
 
 ## Recorded Visual Patterns (Updated as Components Are Built)
 
-*Patterns will be imprinted here after each phase is implemented and verified.*
+- **Daylight Bento Surface**: White (`#FFFFFF`) cards on Warm Paper (`#F7F8F5`) with `1px solid var(--color-border)`, `1rem` radius, subtle `--shadow-card`, lifting `2–3px` on hover.
+- **Pathway Identity Pairing**: Pathway 01 (`↗` Cobalt `#1F5FA8`), Pathway 02 (`◈` Leaf `#2F7D4A`), Pathway 03 (`✦` Amber `#7A4B08` on `#FDF4E4`) — always paired with icon and text label so color is never the sole indicator.
+- **Media Framing & Zero Autoplay**: Hero orientation uses a click-to-play YouTube facade (`youtube-nocookie.com/embed/MGGGcwrP0a4?start=14&rel=0`); all course cards tune `object-position` to keep faces and signing hands fully visible.
+- **Dark Classroom Stage Contrast**: Only the Inside Shule video viewport uses `#0F1923` with a green-bordered KSL PiP window and high-contrast caption bar synced to the light-mode clickable transcript panel beside it.
