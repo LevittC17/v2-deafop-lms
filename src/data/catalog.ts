@@ -44,8 +44,6 @@ export const ORIENTATION_VIDEO = {
   startSeconds: 14,
   title: 'Welcome to DEAFOP Shule — Orientation',
   caption: 'A quick tour of how to browse pathways, watch KSL-accessible lessons, and learn at your own pace.',
-  poster: '/assets/world/campus-arrival-poster.webp',
-  posterAlt: 'Learners arriving at a bright, welcoming Kenyan learning campus',
   formats: ['KSL video', 'Captions', 'Transcript noted per lesson'],
 }
 

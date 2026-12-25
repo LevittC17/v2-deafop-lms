@@ -26,7 +26,7 @@ This repository intentionally keeps its dependency surface minimal for fast page
   - Loaded with `display=swap` and `preconnect` for fast text rendering.
 - **YouTube Embed** (Orientation Video card):
   - Verified video ID: `MGGGcwrP0a4`, start time `14` seconds (`https://www.youtube-nocookie.com/embed/MGGGcwrP0a4?start=14&rel=0`).
-  - Rendered via a lightweight click-to-play poster facade so zero YouTube scripts load until the learner explicitly chooses to play.
+  - Rendered directly as a native YouTube player (no autoplay) so the KSL orientation presenter and YouTube play controls appear immediately on load.
 
 ## Visual QA Tooling
 

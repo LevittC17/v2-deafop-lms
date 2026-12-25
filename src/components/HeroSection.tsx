@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { ORIENTATION_VIDEO, pathways } from '../data/catalog'
 import type { AuthView } from './SiteHeader'
 import './HeroSection.css'
@@ -9,8 +8,6 @@ type HeroSectionProps = {
 }
 
 export function HeroSection({ onSelectPathway, onAuth }: HeroSectionProps) {
-  const [isVideoLoaded, setIsVideoLoaded] = useState(false)
-
   const embedUrl = `https://www.youtube-nocookie.com/embed/${ORIENTATION_VIDEO.youtubeId}?start=${ORIENTATION_VIDEO.startSeconds}&rel=0`
 
   return (
@@ -77,40 +74,12 @@ export function HeroSection({ onSelectPathway, onAuth }: HeroSectionProps) {
             </div>
 
             <div className="orientation-frame">
-              {isVideoLoaded ? (
-                <iframe
-                  src={embedUrl}
-                  title={ORIENTATION_VIDEO.title}
-                  allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                />
-              ) : (
-                <button
-                  type="button"
-                  className="orientation-poster-btn"
-                  onClick={() => setIsVideoLoaded(true)}
-                  aria-label="Play DEAFOP Shule orientation video"
-                >
-                  <img
-                    src={ORIENTATION_VIDEO.poster}
-                    alt={ORIENTATION_VIDEO.posterAlt}
-                    width={720}
-                    height={405}
-                  />
-                  <span className="orientation-poster-scrim" aria-hidden="true" />
-                  <span className="orientation-play-chip">
-                    <span className="orientation-play-circle" aria-hidden="true">
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l10.8-6.86a1 1 0 0 0 0-1.7L9.53 4.29A1 1 0 0 0 8 5.14Z" />
-                      </svg>
-                    </span>
-                    <span className="orientation-play-text">
-                      <strong>Watch orientation</strong>
-                      <span>Starts at 0:14 · YouTube player</span>
-                    </span>
-                  </span>
-                </button>
-              )}
+              <iframe
+                src={embedUrl}
+                title={ORIENTATION_VIDEO.title}
+                allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              />
             </div>
 
             <div className="orientation-card__footer">
