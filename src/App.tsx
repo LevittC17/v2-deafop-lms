@@ -3,6 +3,7 @@ import { SiteHeader } from './components/SiteHeader'
 import type { AuthView } from './components/SiteHeader'
 import { HeroSection } from './components/HeroSection'
 import { CatalogueSection } from './components/CatalogueSection'
+import { InsideShulePreview } from './components/InsideShulePreview'
 import type { Course, Pathway } from './data/catalog'
 import './App.css'
 
@@ -42,6 +43,7 @@ function App() {
           onSearchChange={setSearchQuery}
           onSelectCourse={(course, pathway) => setSelectedItem({ course, pathway })}
         />
+        <InsideShulePreview onAuth={setAuthView} />
       </main>
     </div>
   )

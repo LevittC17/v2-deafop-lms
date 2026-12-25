@@ -20,9 +20,9 @@ Last updated: 2026-12-25
 - [x] **Phase 2 — Visual-First Bento Catalogue & Additional Library**
   - Implemented `CatalogueSection.tsx` and `CourseCard.tsx` with inline search, pathway filter tabs, and Shule library strip.
   - Verified build + lint and committed on `main`.
-- [ ] **Phase 3 — "How Learning Works Inside Shule" Interactive Preview**
-  - Implement `src/data/shulePreview.ts` and `InsideShulePreview.tsx` (toggleable KSL PiP, captions, clickable transcript, 4-step journey).
-  - Verify build + lint and commit on `main`.
+- [x] **Phase 3 — "How Learning Works Inside Shule" Interactive Preview**
+  - Implemented `src/data/shulePreview.ts` and `InsideShulePreview.tsx` (toggleable KSL PiP, captions, clickable transcript, 4-step journey).
+  - Verified build + lint and committed on `main`.
 - [ ] **Phase 4 — Course Detail, Auth Preview, Partners & Footer**
   - Implement `Dialog.tsx`, `CourseDetailDialog.tsx`, `AuthDialog.tsx`, `PartnerRecognition.tsx`, `SiteFooter.tsx`, and full `App.tsx` wiring.
   - Verify build + lint and commit on `main`.
