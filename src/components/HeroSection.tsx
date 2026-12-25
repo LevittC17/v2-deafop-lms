@@ -36,31 +36,6 @@ export function HeroSection({ onSelectPathway, onAuth }: HeroSectionProps) {
               Create free profile
             </button>
           </div>
-
-          <div className="hero-pathways" aria-label="Jump directly to a learning pathway">
-            <p className="hero-pathways__label">Jump straight to a pathway:</p>
-            <div className="hero-pathways__grid">
-              {pathways.map((pathway) => (
-                <button
-                  key={pathway.id}
-                  type="button"
-                  className={`pathway-pill pathway-pill--${pathway.accent}`}
-                  onClick={() => onSelectPathway(pathway.id)}
-                >
-                  <span className="pathway-pill__top">
-                    <span className="pathway-pill__num">{pathway.number}</span>
-                    <span className="pathway-pill__icon" aria-hidden="true">
-                      {pathway.icon}
-                    </span>
-                  </span>
-                  <span className="pathway-pill__title">{pathway.shortTitle}</span>
-                  <span className="pathway-pill__count">
-                    {pathway.courses.length} {pathway.courses.length === 1 ? 'item' : 'items'}
-                  </span>
-                </button>
-              ))}
-            </div>
-          </div>
         </div>
 
         <aside className="hero-media" aria-label="Shule orientation video">
@@ -94,6 +69,31 @@ export function HeroSection({ onSelectPathway, onAuth }: HeroSectionProps) {
             </div>
           </div>
         </aside>
+
+        <div className="hero-pathways" aria-label="Jump directly to a learning pathway">
+          <p className="hero-pathways__label">Jump straight to a pathway:</p>
+          <div className="hero-pathways__grid">
+            {pathways.map((pathway) => (
+              <button
+                key={pathway.id}
+                type="button"
+                className={`pathway-pill pathway-pill--${pathway.accent}`}
+                onClick={() => onSelectPathway(pathway.id)}
+              >
+                <span className="pathway-pill__top">
+                  <span className="pathway-pill__num">{pathway.number}</span>
+                  <span className="pathway-pill__icon" aria-hidden="true">
+                    {pathway.icon}
+                  </span>
+                </span>
+                <span className="pathway-pill__title">{pathway.shortTitle}</span>
+                <span className="pathway-pill__count">
+                  {pathway.courses.length} {pathway.courses.length === 1 ? 'item' : 'items'}
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   )

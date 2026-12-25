@@ -68,7 +68,16 @@ export function SiteHeader({ onAuth, onQuickSearch }: SiteHeaderProps) {
             Life &amp; Employability
           </a>
 
-          <div className="nav-dropdown" ref={dropdownRef}>
+          <div
+            className="nav-dropdown"
+            ref={dropdownRef}
+            onMouseEnter={() => {
+              if (window.matchMedia('(hover: hover)').matches) setIsMoreOpen(true)
+            }}
+            onMouseLeave={() => {
+              if (window.matchMedia('(hover: hover)').matches) setIsMoreOpen(false)
+            }}
+          >
             <button
               className="site-nav__link nav-dropdown__trigger"
               type="button"
