@@ -190,23 +190,18 @@
 }
 
 .orientation-frame {
-  position: relative;
   width: 100%;
-  height: 0;
-  padding-bottom: 56.25%;
   border-radius: var(--radius-card);
-  overflow: hidden;
-  background: var(--color-stage-bg);
 }
 
 .orientation-frame iframe {
-  position: absolute;
-  top: 0;
-  left: 0;
   display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
   border: 0;
+  border-radius: var(--radius-card);
+  background: #000000;
 }
 
 .orientation-card__footer {

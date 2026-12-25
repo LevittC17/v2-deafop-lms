@@ -51,6 +51,8 @@ export function HeroSection({ onSelectPathway, onAuth }: HeroSectionProps) {
             <div className="orientation-frame">
               <iframe
                 src={embedUrl}
+                width={560}
+                height={315}
                 title={ORIENTATION_VIDEO.title}
                 allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
