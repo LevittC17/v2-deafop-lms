@@ -14,7 +14,17 @@ type SiteHeaderProps = {
 export function SiteHeader({ theme, onToggleTheme, onAuth, onQuickSearch }: SiteHeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isMoreOpen, setIsMoreOpen] = useState(false)
+  const [showThemeGuide, setShowThemeGuide] = useState(false)
+  const [isGuideDismissed, setIsGuideDismissed] = useState(false)
   const dropdownRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (isGuideDismissed || theme === 'dark') return
+    const timer = window.setTimeout(() => {
+      setShowThemeGuide(true)
+    }, 900)
+    return () => window.clearTimeout(timer)
+  }, [isGuideDismissed, theme])
 
   useEffect(() => {
     const handleOutsideClick = (event: MouseEvent) => {
@@ -26,6 +36,8 @@ export function SiteHeader({ theme, onToggleTheme, onAuth, onQuickSearch }: Site
       if (event.key === 'Escape') {
         setIsMoreOpen(false)
         setIsMenuOpen(false)
+        setShowThemeGuide(false)
+        setIsGuideDismissed(true)
       }
     }
     document.addEventListener('mousedown', handleOutsideClick)
@@ -35,6 +47,16 @@ export function SiteHeader({ theme, onToggleTheme, onAuth, onQuickSearch }: Site
       document.removeEventListener('keydown', handleEscape)
     }
   }, [])
+
+  const dismissGuide = () => {
+    setShowThemeGuide(false)
+    setIsGuideDismissed(true)
+  }
+
+  const handleThemeSwitch = () => {
+    dismissGuide()
+    onToggleTheme()
+  }
 
   const closeAllMenus = () => {
     setIsMenuOpen(false)
@@ -184,51 +206,81 @@ export function SiteHeader({ theme, onToggleTheme, onAuth, onQuickSearch }: Site
             <span>Search</span>
           </button>
 
-          <button
-            className="theme-toggle-btn"
-            type="button"
-            onClick={onToggleTheme}
-            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-            title={theme === 'dark' ? 'Switch to light mode (V2)' : 'Switch to dark mode (V3)'}
-          >
-            {theme === 'dark' ? (
-              <svg
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.1"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <circle cx="12" cy="12" r="4" />
-                <path d="M12 2v2" />
-                <path d="M12 20v2" />
-                <path d="m4.93 4.93 1.41 1.41" />
-                <path d="m17.66 17.66 1.41 1.41" />
-                <path d="M2 12h2" />
-                <path d="M20 12h2" />
-                <path d="m6.34 17.66-1.41 1.41" />
-                <path d="m19.07 4.93-1.41 1.41" />
-              </svg>
-            ) : (
-              <svg
-                width="17"
-                height="17"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.1"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-              </svg>
+          <div className="theme-toggle-wrap">
+            <button
+              className={`theme-toggle-btn${showThemeGuide ? ' is-highlighted' : ''}`}
+              type="button"
+              onClick={handleThemeSwitch}
+              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              title={theme === 'dark' ? 'Switch to light mode (V2)' : 'Switch to dark mode (V3)'}
+            >
+              {theme === 'dark' ? (
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.1"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M12 2v2" />
+                  <path d="M12 20v2" />
+                  <path d="m4.93 4.93 1.41 1.41" />
+                  <path d="m17.66 17.66 1.41 1.41" />
+                  <path d="M2 12h2" />
+                  <path d="M20 12h2" />
+                  <path d="m6.34 17.66-1.41 1.41" />
+                  <path d="m19.07 4.93-1.41 1.41" />
+                </svg>
+              ) : (
+                <svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.1"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+                </svg>
+              )}
+            </button>
+
+            {showThemeGuide && theme === 'light' && (
+              <div className="theme-coachmark" role="status" aria-live="polite">
+                <div className="theme-coachmark__top">
+                  <span className="theme-coachmark__eyebrow">Version 3 preview</span>
+                  <button
+                    type="button"
+                    className="theme-coachmark__close"
+                    onClick={dismissGuide}
+                    aria-label="Dismiss dark mode tip"
+                  >
+                    ×
+                  </button>
+                </div>
+                <p className="theme-coachmark__title">Try Obsidian Studio (Dark Mode)</p>
+                <p className="theme-coachmark__copy">
+                  Switch themes here to preview our third layout with a centered cinema stage and Bento spotlight.
+                </p>
+                <div className="theme-coachmark__actions">
+                  <button type="button" className="theme-coachmark__cta" onClick={handleThemeSwitch}>
+                    Try dark mode <span aria-hidden="true">→</span>
+                  </button>
+                  <button type="button" className="theme-coachmark__skip" onClick={dismissGuide}>
+                    Got it
+                  </button>
+                </div>
+              </div>
             )}
-          </button>
+          </div>
 
           <button className="btn btn-ghost btn-sm header-signin" type="button" onClick={() => onAuth('signin')}>
             Sign in
