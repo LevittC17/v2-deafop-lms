@@ -69,3 +69,17 @@ All foreground/background pairs must be contrast-checked before release. Primary
 | `--shadow-hover` | `0 6px 20px rgba(17, 32, 48, 0.09)` | Card hover elevation |
 | `--focus-ring` | `3px solid #1F5FA8` | Keyboard focus ring (`outline-offset: 3px`) |
 | `--container-max` | `1200px` | Max content width |
+
+## Version 3 Dark Mode Variation — Obsidian Studio (`[data-theme="dark"]`)
+
+Toggled from the header sun/moon button (`src/styles/dark-theme.css`), transforming both palette and layout into a distinct third presentation option:
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `--color-canvas` | `#080D16` | Deep Obsidian Slate canvas with subtle aurora radial glow |
+| `--color-surface` | `#111927` | Smoked-glass bento cards, panels, and dialogs |
+| `--color-ink` | `#F1F5F9` | High-contrast Ice White primary text |
+| `--color-cobalt` | `#38BDF8` | Luminous Electric Sky primary accent & Pathway 01 |
+| `--color-leaf` | `#34D399` | Luminous Mint Emerald accent & Pathway 02 |
+| `--color-amber` | `#FBBF24` | Solar Gold highlight & Pathway 03 |
+| `--font-display` | `'Space Grotesk', system-ui, sans-serif` | Modern geometric studio display font |
