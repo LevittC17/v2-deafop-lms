@@ -10,10 +10,10 @@ Last updated: 2026-12-25
 
 - [x] **Phase 0a — Project Context & Agent Docs**
   - Created `context/project-overview.md`, `context/architecture.md`, `context/build-plan.md`, `context/code-standards.md`, `context/library-docs.md`, `context/ui-rules.md`, `context/ui-tokens.md`, `context/ui-registry.md`, `context/progress-tracker.md`, `AGENTS.md`, and `README.md`.
-- [ ] **Phase 0b — Verified Assets, Fonts, Tokens & Catalogue Data**
-  - Copy DEAFOP logo, 11 partner marks, and WebP scenes from `../deafop-immersive/public/assets/`.
-  - Configure `index.html`, `src/styles/tokens.css`, `src/styles/global.css`, `src/data/catalog.ts`.
-  - Verify build + lint and commit on `main`.
+- [x] **Phase 0b — Verified Assets, Fonts, Tokens & Catalogue Data**
+  - Copied DEAFOP logo, 11 partner marks, and 5 WebP scenes from `../deafop-immersive/public/assets/`.
+  - Configured `index.html`, `src/styles/tokens.css`, `src/styles/global.css`, `src/data/catalog.ts`, and cleaned Vite starter files.
+  - Verified build + lint and committed on `main`.
 - [ ] **Phase 1 — App Shell, Navigation & Split Hero**
   - Implement `SiteHeader.tsx` and `HeroSection.tsx` (with click-to-play Orientation Video card).
   - Verify build + lint and commit on `main`.
